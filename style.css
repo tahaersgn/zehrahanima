@@ -1,0 +1,149 @@
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(to bottom, #1a0033 0%, #330066 100%);
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #eee;
+}
+
+.flower-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 60px;
+    transform: translateY(150px);
+    animation: grow-up 2.5s forwards 0.5s ease-out;
+    padding-bottom: 50px;
+}
+
+@keyframes grow-up {
+    0% { transform: translateY(150px) scale(0.5); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.flower {
+    position: relative;
+    cursor: pointer;
+    transform: scale(0.9);
+}
+
+/* Gövde (Stem) */
+.stem {
+    width: 10px;
+    height: 200px;
+    background: linear-gradient(to top, #3a7a28, #5cb85c);
+    margin: 0 auto;
+    position: relative;
+    border-radius: 5px;
+    transform-origin: bottom;
+    animation: sway 6s ease-in-out infinite alternate;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+}
+
+@keyframes sway {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(3deg); }
+    100% { transform: rotate(-3deg); }
+}
+
+/* Yapraklar */
+.leaf {
+    position: absolute;
+    width: 60px;
+    height: 30px;
+    background: linear-gradient(to right, #4CAF50, #8BC34A);
+    border-radius: 0 50% 50% 0;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.3);
+    z-index: 1;
+    transform-origin: left center;
+    top: 60%;
+    opacity: 0;
+    animation: leaf-grow 1.5s forwards ease-out 1.5s;
+}
+
+.leaf-left { left: -25px; transform: rotate(-45deg); }
+.leaf-right { right: -25px; transform: rotate(45deg) scaleX(-1); }
+
+@keyframes leaf-grow {
+    0% { opacity: 0; transform: scale(0); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Taç Yaprak Grubu */
+.petal-group {
+    position: absolute;
+    bottom: 190px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px; /* Merkezden dönme alanı */
+    height: 100px;
+    opacity: 0;
+    animation: bloom 1s forwards ease-out 2s;
+}
+
+@keyframes bloom {
+    0% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+/* Tekil Taç Yapraklar */
+.petal {
+    position: absolute;
+    width: 30px; /* Yaprak genişliği */
+    height: 65px; /* Yaprak uzunluğu */
+    background-color: #b366ff; /* Mor-pembe taç yaprak rengi */
+    border-radius: 50%; /* Papatya yaprağı şekli */
+    top: 50%;
+    left: 50%;
+    transform-origin: 50% 100%; /* Alt merkezden dönsün */
+    margin-left: -15px; /* Genişliğin yarısı */
+    margin-top: -60px; /* Boya göre ayarlama */
+    box-shadow: 0 0 10px rgba(179, 102, 255, 0.7);
+}
+
+/* Her bir yaprağı merkezden döndürerek papatya şeklini oluşturma */
+.petal-group .petal:nth-child(1) { transform: rotate(0deg); }
+.petal-group .petal:nth-child(2) { transform: rotate(60deg); } /* 360 / 6 = 60 derece */
+.petal-group .petal:nth-child(3) { transform: rotate(120deg); }
+.petal-group .petal:nth-child(4) { transform: rotate(180deg); }
+.petal-group .petal:nth-child(5) { transform: rotate(240deg); }
+.petal-group .petal:nth-child(6) { transform: rotate(300deg); }
+
+
+/* Çiçek Ortası */
+.flower-center {
+    position: absolute;
+    bottom: 190px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.1);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at 30% 30%, #ffd700, #ff8c00);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.8), inset 0 0 10px rgba(0,0,0,0.5);
+    z-index: 2;
+    animation: center-grow 1s forwards ease-out 2.5s;
+}
+
+@keyframes center-grow {
+    0% { transform: translateX(-50%) scale(0.1); opacity: 0; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* Parlama Efekti ve Pop-up Stilleri (Önceki kodla aynı, buraya uzunluğu azaltmak için dahil edilmedi) */
+#note-popup {
+    /* ... (Pop-up stillerini buraya yapıştırın) ... */
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.1); background: linear-gradient(to right bottom, #330066, #1a0033); padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); z-index: 1000; text-align: center; max-width: 80%; min-width: 300px; animation: popup-open 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards; border: 2px solid #b366ff;
+}
+#note-text { color: #f0f0f0; font-size: 1.4em; margin-bottom: 25px; font-weight: bold; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+#close-popup { background-color: #b366ff; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-size: 1.1em; transition: background-color 0.3s ease, transform 0.2s ease; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+#close-popup:hover { background-color: #8c4bff; transform: translateY(-2px); }
+/* Animasyonlar */
+#note-popup.hidden { display: none; }
+@keyframes popup-open { 0% { transform: translate(-50%, -50%) scale(0.1); opacity: 0; } 80% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1); } }
+.sparkle-overlay { position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 80px; height: 80px; border-radius: 50%; box-shadow: 0 0 25px 15px rgba(255, 255, 255, 0), 0 0 50px 25px rgba(255, 150, 255, 0); animation: sparkle 4s ease-in-out infinite alternate; z-index: 3; }
+@keyframes sparkle { 0%, 100% { box-shadow: 0 0 25px 8px rgba(255, 255, 255, 0.5), 0 0 50px 15px rgba(255, 150, 255, 0.8); opacity: 0.9; transform: translateX(-50%) scale(1); } 50% { box-shadow: 0 0 35px 20px rgba(255, 255, 255, 1), 0 0 70px 35px rgba(255, 150, 255, 1); opacity: 1; transform: translateX(-50%) scale(1.1); } }
